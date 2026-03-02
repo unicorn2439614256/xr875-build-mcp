@@ -1,0 +1,20 @@
+[project]
+name = "xr875-build-mcp"
+version = "0.1.0"
+description = "MCP server for XR875 build operations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.2.1",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+xr875-build = "xr875_build.server:mcp.run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xr875_build"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
